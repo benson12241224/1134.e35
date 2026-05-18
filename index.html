@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Object Operations</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            line-height: 1.6;
+        }
+        .container {
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            padding: 20px;
+            border-radius: 5px;
+            max-width: 500px;
+        }
+        pre {
+            background-color: #eee;
+            padding: 10px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Object Properties</h2>
+        
+        <h3>1. Original Properties:</h3>
+        <ul id="original-properties"></ul>
+
+        <h3>2. Object After Deleting 'age':</h3>
+        <pre id="updated-object"></pre>
+    </div>
+
+    <script>
+        // Sample object provided in the prompt
+        var Person = {
+            firstName: "Tony",
+            lastName: "Lee",
+            age: 50,
+            eyeColor: "Blue"
+        };
+
+        // Step 1: List all properties of the object
+        var originalList = document.getElementById("original-properties");
+        for (var prop in Person) {
+            var listItem = document.createElement("li");
+            listItem.textContent = prop + " : " + Person[prop];
+            originalList.appendChild(listItem);
+        }
+
+        // Step 2: Delete the age property from the object
+        delete Person.age;
+
+        // Step 3: Print the object after deleting the property
+        // Using JSON.stringify to format the output cleanly on the webpage
+        var updatedOutput = document.getElementById("updated-object");
+        updatedOutput.textContent = JSON.stringify(Person, null, 4);
+    </script>
+
+</body>
+</html>
